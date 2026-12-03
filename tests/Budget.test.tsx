@@ -9,9 +9,11 @@ import { format } from 'date-fns';
 import { createStore, Provider } from 'jotai';
 import { beforeEach } from 'node:test';
 import { act, ReactNode } from 'react';
+import Modal from '@/components/ui/modal/Modal.tsx';
 
 const MemoryRouterElement = (
 	<MemoryRouter initialEntries={[ROUTES.BUDGET]}>
+		<Modal />
 		<Routes>
 			<Route path={ROUTES.BUDGET} element={<Budget />} />
 		</Routes>
@@ -42,18 +44,12 @@ describe('[UNIT] Budget page', () => {
 		});
 
 		// Expect a modal with rename
-		const renameButton = await screen.getByLabelText('Rename');
+		// const renameButton = await screen.getByRole('button', { name: 'Rename' });
+		const renameButton = await screen.getByText('Rename');
+		expect(renameButton).toBeInTheDocument();
+
+		await act(async () => {
+			await user.click(renameButton);
+		});
 	});
 });
-
-// let store: ReturnType<typeof createStore>;
-// beforeEach(async () => {
-// 	store = createStore();
-// 	await fetch(
-// 		'http://127.0.0.1:8080/emulator/v1/projects/demo-origami/databases/(default)/documents',
-// 		{ method: 'DELETE' },
-// 	);
-// });
-// const wrapper = ({ children }: { children: ReactNode }) => (
-// 	<Provider store={store}>{children}</Provider>
-// );

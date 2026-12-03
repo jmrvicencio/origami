@@ -159,14 +159,29 @@ const BudgetHeader = () => {
 //region Fold Group
 
 const FoldGroup = () => {
+	const setModal = useSetAtom(modalAtom);
+	const handleGroupClicked = () => {
+		setModal({
+			type: 'big-menu-rename',
+			title: 'Test',
+			items: [
+				{
+					option: 'Delete',
+				},
+			],
+		});
+	};
+
 	return (
 		<div className="border-folds-700 bg-folds-900 rounded-xl border p-2 pt-3">
 			<div className="flex items-center justify-between">
 				<div className="flex h-fit flex-row items-center gap-2">
-					<div className="border-muted-folds-300 h-fit rounded-full border">
+					<div className="border-muted-folds-300 h-fit cursor-pointer rounded-full border">
 						<ChevronDown className="h-4 w-4" />
 					</div>
-					<h3 className="text-lg font-medium">Group Name</h3>
+					<h3 onClick={handleGroupClicked} className="cursor-pointer text-lg font-medium">
+						Group Name
+					</h3>
 				</div>
 				<div className="flex flex-col">
 					<p className="text-muted-folds-200 leading-4">Available</p>
@@ -203,7 +218,7 @@ const Budget = () => {
 			anchor: {
 				ref: elipsisRef,
 				anchor: AnchorPositions.Bottom,
-				alignment: AnchorAlignment.end,
+				alignment: AnchorAlignment.End,
 			},
 		});
 	};

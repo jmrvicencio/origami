@@ -11,7 +11,7 @@ export enum AnchorPositions {
 export enum AnchorAlignment {
 	Start,
 	Center,
-	end,
+	End,
 }
 
 interface BaseModal {
@@ -19,6 +19,10 @@ interface BaseModal {
 }
 
 interface IOverlay {
+	overlay?: boolean;
+}
+
+interface IScrollLock {
 	overlay?: boolean;
 }
 
@@ -39,13 +43,29 @@ interface Anchor {
 interface MenuItem {
 	option: string;
 	icon?: LucideIcon;
+	action?: () => any; // if you return true on the action, reset modal will not be called
+}
+
+interface PopupItem {
+	option: string;
 	action?: () => any;
 }
 
-export interface MenuModal extends IOverlay {
+export interface MenuModal extends IOverlay, IScrollLock {
 	type: 'menu';
 	items: MenuItem[];
 	anchor?: Anchor;
 }
 
-export type Modal = MenuModal;
+export interface PopupModal extends IOverlay, IScrollLock {
+	type: 'popup';
+	title: string;
+	body: string;
+}
+
+export interface BigModal extends Omit<MenuModal, 'type'> {
+	type: 'big-menu' | 'big-menu-rename';
+	title: string;
+}
+
+export type Modal = MenuModal | PopupModal | BigModal;

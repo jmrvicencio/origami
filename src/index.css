@@ -46,3 +46,8 @@
 	scrollbar-color: #5a5077 #0d0a14;
 	scrollbar-width: initial;
 }
+
+input::selection {
+	background: var(--color-folds-200);
+	color: var(--color-folds-900);
+}
